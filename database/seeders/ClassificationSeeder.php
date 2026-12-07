@@ -39,10 +39,11 @@ class ClassificationSeeder extends Seeder
             ['name' => 'Mascotas', 'description' => 'Alimento y accesorios para mascotas.'],
         ];
 
+        // Sin Faker (no existe en produccion): se eligen 5 al azar con funciones nativas.
         $generated = array_map(fn (array $item): array => $item + [
-            'color_badge' => fake()->hexColor(),
-            'is_active' => fake()->boolean(80),
-        ], fake()->randomElements($catalog, 5));
+            'color_badge' => sprintf('#%06x', random_int(0, 0xFFFFFF)),
+            'is_active' => random_int(1, 100) <= 80,
+        ], array_map(fn (int $i): array => $catalog[$i], (array) array_rand($catalog, 5)));
 
         foreach (array_merge($manual, $generated) as $item) {
             $save->handle($item, Classification::firstWhere('name', $item['name']));
