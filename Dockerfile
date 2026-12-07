@@ -20,6 +20,10 @@ ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/relea
 RUN install-php-extensions pdo_mysql mbstring gd zip intl bcmath exif opcache xml \
     && a2enmod rewrite headers
 
+# Railway termina el HTTPS en su proxy: marcar la peticion como segura para que Laravel genere URLs https
+RUN printf 'SetEnvIf X-Forwarded-Proto "https" HTTPS=on\n' > /etc/apache2/conf-available/forwarded-https.conf \
+    && a2enconf forwarded-https
+
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
     && sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
