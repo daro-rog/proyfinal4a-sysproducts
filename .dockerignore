@@ -1,0 +1,12 @@
+.git
+node_modules
+vendor
+.env
+VERSION.zip
+bd-hosting.sql
+public/build
+public/hot
+storage/logs/*
+.claude
+.agents
+previews
