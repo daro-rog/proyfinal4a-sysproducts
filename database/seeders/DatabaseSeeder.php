@@ -43,6 +43,9 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
                 'remember_token' => Str::random(10),
             ])->save();
+        } elseif (env('SEED_PASSWORD')) {
+            // Si la cuenta ya existe, se le aplica la contrasena definida en SEED_PASSWORD.
+            $user->forceFill(['password' => Hash::make($password)])->save();
         }
 
         $user->assignRole($role);
